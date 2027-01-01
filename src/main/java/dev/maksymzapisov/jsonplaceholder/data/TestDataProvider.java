@@ -1,11 +1,10 @@
 package dev.maksymzapisov.jsonplaceholder.data;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import dev.maksymzapisov.jsonplaceholder.model.Comment;
 import dev.maksymzapisov.jsonplaceholder.model.Post;
 import dev.maksymzapisov.jsonplaceholder.model.User;
-
-import java.io.IOException;
 
 public final class TestDataProvider {
 
@@ -29,7 +28,7 @@ public final class TestDataProvider {
     private static <T> T fromJson(String json, Class<T> type) {
         try {
             return MAPPER.readValue(json, type);
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             throw new RuntimeException("Failed to deserialize test data into " + type.getSimpleName(), e);
         }
     }

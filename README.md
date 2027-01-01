@@ -30,7 +30,7 @@ To run all tests (including annotated with `Contract` and `E2E` tags), use the `
 
 ### Tech Stack
 
-Java 25, Gradle 9.7.0 (Wrapper), JUnit 6, RestAssured, AssertJ, Allure
+Java 25, Gradle 9.9.4 (Wrapper), JUnit 6, RestAssured, AssertJ, Allure
 
 ### Project Structure
 
