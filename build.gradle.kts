@@ -5,8 +5,9 @@ plugins {
 group = "dev.maksymzapisov.jsonplaceholder"
 version = "1.0-SNAPSHOT"
 
-val restAssuredVersion = "7.0.0"
-val jacksonDatabindVersion = "2.23.0"
+val restAssuredVersion = "7.0.1"
+val jacksonDatabindVersion = "3.3.1"
+val mavenCommonLang3Version = "3.22.0"
 val assertJVersion = "3.27.7"
 val junitVersion = "6.1.3"
 val commonsValidatorVersion = "1.11.0"
@@ -24,14 +25,16 @@ repositories {
 configurations.all {
     resolutionStrategy {
         force("commons-codec:commons-codec:$commonsCodecVersion")
-        force("com.fasterxml.jackson.core:jackson-databind:$jacksonDatabindVersion")
+        force("tools.jackson.core:jackson-databind:${jacksonDatabindVersion}")
         force("org.mozilla:rhino:$rhinoVersion")
+        force("org.apache.commons:commons-lang3:$mavenCommonLang3Version")
     }
 }
 
 dependencies {
     implementation("io.rest-assured:rest-assured:$restAssuredVersion")
     implementation("io.rest-assured:json-schema-validator:$restAssuredVersion")
+    implementation("io.rest-assured:json-path-gpath:${restAssuredVersion}")
     implementation("org.aeonbits.owner:owner:${ownerVersion}")
     testImplementation("commons-validator:commons-validator:$commonsValidatorVersion")
     testImplementation("org.assertj:assertj-core:$assertJVersion")

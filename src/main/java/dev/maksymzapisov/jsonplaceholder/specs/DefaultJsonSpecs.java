@@ -5,7 +5,7 @@ import io.restassured.builder.ResponseSpecBuilder;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 import io.restassured.specification.ResponseSpecification;
-import org.apache.http.HttpStatus;
+import java.net.HttpURLConnection;
 
 public final class DefaultJsonSpecs {
 
@@ -22,14 +22,14 @@ public final class DefaultJsonSpecs {
     public static ResponseSpecification defaultJsonResponseSpec() {
         return new ResponseSpecBuilder()
                 .expectContentType(ContentType.JSON)
-                .expectStatusCode(HttpStatus.SC_OK)
+                .expectStatusCode(HttpURLConnection.HTTP_OK)
                 .build();
     }
 
     public static ResponseSpecification notFoundJsonResponseSpec() {
         return new ResponseSpecBuilder()
                 .expectContentType(ContentType.JSON)
-                .expectStatusCode(HttpStatus.SC_NOT_FOUND)
+                .expectStatusCode(HttpURLConnection.HTTP_NOT_FOUND)
                 .build();
     }
 
